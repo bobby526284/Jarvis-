@@ -17,10 +17,12 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
-      - name: Create Gradle wrapper files
+      - name: Create Gradle config & wrapper files
         run: |
           echo "rootProject.name = 'JARVIS'" > settings.gradle
           echo "include ':app'" >> settings.gradle
+          echo "android.useAndroidX=true" > gradle.properties
+          echo "android.enableJetifier=true" >> gradle.properties
           cat << 'EOF' > build.gradle
           buildscript {
               repositories { google(); mavenCentral() }
