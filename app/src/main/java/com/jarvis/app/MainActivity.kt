@@ -105,6 +105,14 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
         fun onToggle(key: String, value: Boolean) {
             if (key == "te") isTenglish = value
             if (key == "fun") isFun = value
+            if (key == "lock") {
+                val serviceIntent = Intent(this@MainActivity, JarvisService::class.java)
+                if (value) {
+                    ContextCompat.startForegroundService(this@MainActivity, serviceIntent)
+                } else {
+                    stopService(serviceIntent)
+                }
+            }
         }
 
         @JavascriptInterface
