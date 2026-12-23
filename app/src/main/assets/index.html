@@ -14,15 +14,15 @@
   }
   .top-bar {
     display: flex; justify-content: space-between; align-items: center;
-    padding: 12px 16px 6px; border-bottom: 1px solid rgba(0,229,255,0.2);
+    padding: 12px 16px 8px; border-bottom: 1px solid rgba(0,229,255,0.2);
   }
   .brand { display: flex; align-items: center; gap: 10px; }
   .bolt { font-size: 20px; color: #00e5ff; text-shadow: 0 0 10px #00e5ff; }
   .title { font-size: 19px; font-weight: 700; letter-spacing: 3px; color: #fff; }
   .subtitle { font-size: 9px; color: #67d5ea; letter-spacing: 1.5px; }
   .gear-btn {
-    background: transparent; border: 1px solid rgba(0,229,255,0.4); color: #00e5ff;
-    width: 34px; height: 34px; border-radius: 50%; font-size: 16px;
+    background: rgba(0,229,255,0.1); border: 1px solid rgba(0,229,255,0.45); color: #00e5ff;
+    width: 36px; height: 36px; border-radius: 50%; font-size: 17px; cursor: pointer;
   }
   .status-strip {
     display: flex; justify-content: space-between; padding: 6px 16px;
@@ -64,7 +64,7 @@
   .core-label-r { right: 14px; top: 14px; text-align: right; }
 
   .chat-card {
-    flex: 1; margin: 0 12px; padding: 10px 12px;
+    flex: 1; margin: 0 12px 10px; padding: 10px 12px;
     background: rgba(6, 26, 44, 0.72); border: 1px solid rgba(0,229,255,0.3);
     border-radius: 14px; display: flex; flex-direction: column; overflow: hidden;
   }
@@ -81,23 +81,7 @@
   .msg.user { background: rgba(0,184,212,0.22); border-right: 2px solid #00e5ff; align-self: flex-end; }
   .msg .sender { font-size: 9px; color: #00e5ff; font-weight: 700; margin-bottom: 2px; display: block; }
 
-  .pills-row {
-    display: flex; gap: 6px; padding: 8px 12px; overflow-x: auto; scrollbar-width: none;
-  }
-  .pills-row::-webkit-scrollbar { display: none; }
-  .toggle-pill {
-    flex: 0 0 auto; font-size: 10px; color: #c7f3ff; padding: 6px 10px;
-    border-radius: 16px; border: 1px solid rgba(0,229,255,0.35);
-    background: rgba(4, 24, 42, 0.9);
-  }
-  .toggle-pill.active {
-    background: rgba(0,229,255,0.22); border-color: #00e5ff; color: #fff;
-    box-shadow: 0 0 10px rgba(0,229,255,0.35);
-  }
-
-  .input-row {
-    display: flex; gap: 8px; padding: 0 12px 8px;
-  }
+  .input-row { display: flex; gap: 8px; padding: 0 12px 8px; }
   .input-row input {
     flex: 1; background: rgba(5, 22, 38, 0.9); border: 1px solid rgba(0,229,255,0.35);
     border-radius: 10px; padding: 10px 12px; color: #fff; font-size: 13px; outline: none;
@@ -108,12 +92,12 @@
   }
 
   .mic-area {
-    display: flex; flex-direction: column; align-items: center; padding: 4px 12px 10px;
+    display: flex; flex-direction: column; align-items: center; padding: 4px 12px 12px;
   }
   .mic-btn {
-    width: 58px; height: 58px; border-radius: 50%;
+    width: 60px; height: 60px; border-radius: 50%;
     border: 2px solid #00e5ff; background: radial-gradient(circle, rgba(0,229,255,0.28), rgba(0,20,38,0.9));
-    color: #fff; font-size: 24px; box-shadow: 0 0 22px rgba(0,229,255,0.5);
+    color: #fff; font-size: 25px; box-shadow: 0 0 22px rgba(0,229,255,0.5);
   }
   .mic-btn.listening {
     background: radial-gradient(circle, #00e5ff, #006680);
@@ -121,6 +105,42 @@
   }
   .mic-status { margin-top: 6px; font-size: 11px; color: #d6f8ff; letter-spacing: 0.4px; }
   .footer-note { font-size: 8px; color: #4fa8be; letter-spacing: 1px; margin-top: 2px; }
+
+  /* Real Settings Modal */
+  .modal-backdrop {
+    display: none; position: fixed; inset: 0; background: rgba(1, 8, 16, 0.85);
+    backdrop-filter: blur(6px); z-index: 999; align-items: center; justify-content: center; padding: 18px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-box {
+    width: 100%; max-width: 340px; background: #04192b; border: 1px solid #00e5ff;
+    border-radius: 16px; padding: 18px; box-shadow: 0 0 30px rgba(0,229,255,0.3);
+  }
+  .modal-title {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 15px; font-weight: 700; color: #fff; margin-bottom: 14px;
+    padding-bottom: 8px; border-bottom: 1px solid rgba(0,229,255,0.25);
+  }
+  .close-btn { background: transparent; border: none; color: #00e5ff; font-size: 20px; }
+  .setting-item {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 12px 0; border-bottom: 1px solid rgba(0,229,255,0.12);
+    font-size: 13px; color: #dff7ff;
+  }
+  .switch {
+    position: relative; width: 44px; height: 24px; border-radius: 20px;
+    background: rgba(255,255,255,0.15); border: 1px solid rgba(0,229,255,0.4); transition: 0.25s;
+  }
+  .switch.on { background: #00e5ff; }
+  .switch::after {
+    content: ""; position: absolute; top: 2px; left: 2px; width: 18px; height: 18px;
+    border-radius: 50%; background: #fff; transition: 0.25s;
+  }
+  .switch.on::after { left: 22px; background: #021422; }
+  .save-btn {
+    width: 100%; margin-top: 14px; padding: 10px; border-radius: 10px;
+    border: 1px solid #00e5ff; background: rgba(0,229,255,0.2); color: #fff; font-weight: 700;
+  }
 </style>
 </head>
 <body>
@@ -137,7 +157,7 @@
 
   <div class="status-strip">
     <span class="pill-badge">🔒 ENCRYPTED</span>
-    <span class="pill-badge" id="modeBadge">MODE: TELUGU / FUN</span>
+    <span class="pill-badge" id="modeBadge">MODE: TENGLISH / FUN</span>
   </div>
 
   <div class="core-section">
@@ -154,21 +174,13 @@
     <div class="chat-log" id="chatLog">
       <div class="msg ai">
         <span class="sender">JARVIS • AI</span>
-        Hello Boss! All systems online in Telugu &amp; English.<br>చెప్పండి బాస్, ఏంచేయమంటారు?
+        Cheppu mawa! All systems online. Em scene eeroju?
       </div>
     </div>
   </div>
 
-  <div class="pills-row">
-    <button class="toggle-pill" onclick="openSettings()">Settings ⚙</button>
-    <button class="toggle-pill active" id="funBtn" onclick="toggleMode('fun')">Fun Mode 🎭</button>
-    <button class="toggle-pill active" id="wakeBtn" onclick="toggleMode('wake')">Wake Word On 🎙</button>
-    <button class="toggle-pill active" id="teBtn" onclick="toggleMode('te')">Telugu Mode 🗣</button>
-    <button class="toggle-pill" id="lockBtn" onclick="toggleMode('lock')">Lockscreen Run 🔒</button>
-  </div>
-
   <div class="input-row">
-    <input type="text" id="cmdInput" placeholder="Type or say a command..." onkeydown="if(event.key==='Enter')sendCmd()" />
+    <input type="text" id="cmdInput" placeholder="Edaina adugu mawa..." onkeydown="if(event.key==='Enter')sendCmd()" />
     <button class="send-btn" onclick="sendCmd()">➤</button>
   </div>
 
@@ -178,26 +190,60 @@
     <div class="footer-note">STARK INDUSTRIES • PERSONAL AI SYSTEM</div>
   </div>
 
+  <!-- Settings Modal -->
+  <div class="modal-backdrop" id="settingsModal">
+    <div class="modal-box">
+      <div class="modal-title">
+        <span>⚙ JARVIS Settings</span>
+        <button class="close-btn" onclick="closeSettings()">✕</button>
+      </div>
+      <div class="setting-item">
+        <span>Tenglish Mode (Mana Style)</span>
+        <div class="switch on" id="sw-te" onclick="toggleMode('te')"></div>
+      </div>
+      <div class="setting-item">
+        <span>Fun / Roast Mode</span>
+        <div class="switch on" id="sw-fun" onclick="toggleMode('fun')"></div>
+      </div>
+      <div class="setting-item">
+        <span>Wake Word ("Hey Jarvis")</span>
+        <div class="switch on" id="sw-wake" onclick="toggleMode('wake')"></div>
+      </div>
+      <div class="setting-item">
+        <span>Lockscreen Run (Background)</span>
+        <div class="switch" id="sw-lock" onclick="toggleMode('lock')"></div>
+      </div>
+      <button class="save-btn" onclick="closeSettings()">Done</button>
+    </div>
+  </div>
+
   <script>
-    const state = { fun: true, wake: true, te: true, lock: false };
-    function addMsg(text, who) {
-      const log = document.getElementById('chatLog');
-      const div = document.createElement('div');
-      div.className = 'msg ' + who;
-      div.innerHTML = `<span class="sender">${who === 'ai' ? 'JARVIS • AI' : 'YOU • BOSS'}</span>${text}`;
-      log.appendChild(div);
-      log.scrollTop = log.scrollHeight;
+    const state = { te: true, fun: true, wake: true, lock: false };
+    function updateBadge() {
+      document.getElementById('modeBadge').innerText =
+        `MODE: ${state.te ? 'TENGLISH' : 'ENGLISH'} / ${state.fun ? 'FUN' : 'PRO'}`;
+    }
+    function openSettings() {
+      document.getElementById('settingsModal').classList.add('open');
+    }
+    function closeSettings() {
+      document.getElementById('settingsModal').classList.remove('open');
     }
     function toggleMode(key) {
       state[key] = !state[key];
-      document.getElementById(key + 'Btn').classList.toggle('active', state[key]);
-      document.getElementById('modeBadge').innerText = `MODE: ${state.te ? 'TELUGU' : 'ENGLISH'} / ${state.fun ? 'FUN' : 'PRO'}`;
+      document.getElementById('sw-' + key).classList.toggle('on', state[key]);
+      updateBadge();
       if (window.JarvisNative && window.JarvisNative.onToggle) {
         window.JarvisNative.onToggle(key, state[key]);
       }
     }
-    function openSettings() {
-      addMsg(state.te ? 'సెట్టింగ్స్: తెలుగు మోడ్, ఫన్ మోడ్, వేక్ వర్డ్ ఆన్/ఆఫ్ పైన బటన్లతో మార్చుకోవచ్చు బాస్!' : 'Use the toggle pills above to switch Telugu, Fun, Wake Word, and Lockscreen modes.', 'ai');
+    function addMsg(text, who) {
+      const log = document.getElementById('chatLog');
+      const div = document.createElement('div');
+      div.className = 'msg ' + who;
+      div.innerHTML = `<span class="sender">${who === 'ai' ? 'JARVIS • AI' : 'YOU • MAWA'}</span>${text}`;
+      log.appendChild(div);
+      log.scrollTop = log.scrollHeight;
     }
     function sendCmd() {
       const inp = document.getElementById('cmdInput');
@@ -208,7 +254,7 @@
       if (window.JarvisNative && window.JarvisNative.processCommand) {
         window.JarvisNative.processCommand(text, state.te, state.fun);
       } else {
-        addMsg(state.te ? `అర్థమైంది బాస్! "${text}" పై పని చేస్తున్నాను.` : `On it, Boss! Processing "${text}".`, 'ai');
+        addMsg(state.te ? `Sare mawa! "${text}" meedha work chesthunna.` : `On it, Boss! Processing "${text}".`, 'ai');
       }
     }
     function toggleMic() {
