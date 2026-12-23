@@ -14,6 +14,8 @@ import android.webkit.WebView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
+import java.text.SimpleDateFormat
+import java.util.Date
 import java.util.Locale
 
 class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
@@ -21,7 +23,7 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
     private lateinit var webView: WebView
     private var tts: TextToSpeech? = null
     private var speechRecognizer: SpeechRecognizer? = null
-    private var isTelugu = true
+    private var isTenglish = true
     private var isFun = true
 
     @SuppressLint("SetJavaScriptEnabled")
@@ -51,12 +53,12 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
 
     override fun onInit(status: Int) {
         if (status == TextToSpeech.SUCCESS) {
-            tts?.language = if (isTelugu) Locale("te", "IN") else Locale.US
+            tts?.language = Locale("en", "IN")
         }
     }
 
     private fun speak(text: String) {
-        tts?.language = if (isTelugu) Locale("te", "IN") else Locale.US
+        tts?.language = Locale("en", "IN")
         tts?.speak(text, TextToSpeech.QUEUE_FLUSH, null, null)
     }
 
@@ -70,25 +72,28 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
 
     private fun generateReply(cmd: String): String {
         val lower = cmd.lowercase()
-        return if (isTelugu) {
+        val timeStr = SimpleDateFormat("hh:mm a", Locale.getDefault()).format(Date())
+        return if (isTenglish) {
             when {
-                lower.contains("hello") || lower.contains("hi") || lower.contains("నమస్కారం") ->
-                    if (isFun) "నమస్కారం బాస్! ఎక్కడికెళ్తున్నాం ఈరోజు? ఫుల్ జోష్ లో ఉన్నా!" else "నమస్కారం బాస్, చెప్పండి ఏం చేయాలి?"
-                lower.contains("time") || lower.contains("సమయం") ->
-                    "ఇప్పుడు సమయం ${java.text.SimpleDateFormat("hh:mm a", Locale.getDefault()).format(java.util.Date())} బాస్!"
-                lower.contains("joke") || lower.contains("జోక్") ->
-                    "బాస్, నాకు వైఫై కనెక్షన్ లేకపోతే కోపం వస్తుంది... ఎందుకంటే నాది లాజిక్ కాదు, లాగ్ అయిపోయే మైండ్!"
+                lower.contains("hello") || lower.contains("hi") || lower.contains("hey") || lower.contains("mawa") ->
+                    if (isFun) "Cheppu mawa! Em scene eeroju? Full josh lo unna!" else "Hello mawa, cheppu em cheyali?"
+                lower.contains("time") || lower.contains("samayam") ->
+                    "Ippudu time $timeStr mawa!"
+                lower.contains("joke") || lower.contains("comedy") ->
+                    "Mawa, naku WiFi lekapothe kopam vastundi... endukante naadi logic kaadu, lag ayipoye mind!"
+                lower.contains("ela unnav") || lower.contains("how are you") ->
+                    if (isFun) "Bindaas ga unna mawa! Nuvvu ela unnav, chai ayyinda?" else "Nenu bane unna mawa. Nuvvu ela unnav?"
                 else ->
-                    if (isFun) "సూపర్ బాస్! \"$cmd\" గురించి వెంటనే చూస్తున్నా, మీరు చిల్ అవ్వండి!" else "అర్థమైంది బాస్. \"$cmd\" ప్రాసెస్ చేస్తున్నాను."
+                    if (isFun) "Super mawa! \"$cmd\" meedha ventane work chesthunna, nuvvu chill avvu!" else "Arthamayyindi mawa. \"$cmd\" process chesthunna."
             }
         } else {
             when {
-                lower.contains("hello") || lower.contains("hi") ->
+                lower.contains("hello") || lower.contains("hi") || lower.contains("hey") ->
                     if (isFun) "Hey Boss! All systems charged and ready to roll!" else "Hello Boss. How can I assist you?"
                 lower.contains("time") ->
-                    "It is currently ${java.text.SimpleDateFormat("hh:mm a", Locale.getDefault()).format(java.util.Date())}, Boss."
+                    "It is currently $timeStr, Boss."
                 lower.contains("joke") ->
-                    "Why did the AI go to therapy, Boss? Because it had too many unresolved dependencies!"
+                    "Why did the AI go to therapy, Boss? Too many unresolved dependencies!"
                 else ->
                     if (isFun) "Got it, Boss! Working on \"$cmd\" — grab a chai meanwhile!" else "Understood, Boss. Processing \"$cmd\"."
             }
@@ -98,24 +103,24 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
     inner class JarvisBridge {
         @JavascriptInterface
         fun onToggle(key: String, value: Boolean) {
-            if (key == "te") isTelugu = value
+            if (key == "te") isTenglish = value
             if (key == "fun") isFun = value
         }
 
         @JavascriptInterface
         fun processCommand(text: String, te: Boolean, funMode: Boolean) {
-            isTelugu = te
+            isTenglish = te
             isFun = funMode
             replyToUi(generateReply(text))
         }
 
         @JavascriptInterface
         fun startVoice(te: Boolean) {
-            isTelugu = te
+            isTenglish = te
             runOnUiThread {
                 val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
                     putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
-                    putExtra(RecognizerIntent.EXTRA_LANGUAGE, if (te) "te-IN" else "en-IN")
+                    putExtra(RecognizerIntent.EXTRA_LANGUAGE, if (te) "en-IN" else "en-US")
                 }
                 speechRecognizer?.setRecognitionListener(object : RecognitionListener {
                     override fun onResults(results: Bundle?) {
@@ -125,7 +130,7 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
                         }
                     }
                     override fun onError(error: Int) {
-                        replyToUi(if (isTelugu) "వినపడలేదు బాస్, మళ్ళీ చెప్పండి." else "Didn't catch that, Boss. Try again.")
+                        replyToUi(if (isTenglish) "Vinapadaledu mawa, malli cheppu." else "Didn't catch that, Boss. Try again.")
                     }
                     override fun onReadyForSpeech(params: Bundle?) {}
                     override fun onBeginningOfSpeech() {}
