@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>J.A.R.V.I.S.</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    height: 100%; width: 100%; overflow: hidden;
+    background: radial-gradient(circle at 50% 28%, #072238 0%, #03101d 55%, #010810 100%);
+    color: #e0f7ff; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    display: flex; flex-direction: column;
+  }
+  .top-bar {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 12px 16px 6px; border-bottom: 1px solid rgba(0,229,255,0.2);
+  }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .bolt { font-size: 20px; color: #00e5ff; text-shadow: 0 0 10px #00e5ff; }
+  .title { font-size: 19px; font-weight: 700; letter-spacing: 3px; color: #fff; }
+  .subtitle { font-size: 9px; color: #67d5ea; letter-spacing: 1.5px; }
+  .gear-btn {
+    background: transparent; border: 1px solid rgba(0,229,255,0.4); color: #00e5ff;
+    width: 34px; height: 34px; border-radius: 50%; font-size: 16px;
+  }
+  .status-strip {
+    display: flex; justify-content: space-between; padding: 6px 16px;
+    font-size: 9px; letter-spacing: 1px; color: #7cdcf0;
+  }
+  .pill-badge {
+    border: 1px solid rgba(0,229,255,0.35); padding: 2px 8px; border-radius: 12px;
+    background: rgba(0,229,255,0.08);
+  }
+  .core-section {
+    flex: 0 0 34%; display: flex; align-items: center; justify-content: center;
+    position: relative;
+  }
+  .arc-outer {
+    width: 170px; height: 170px; border-radius: 50%;
+    border: 2px dashed rgba(0,229,255,0.5); display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 0 30px rgba(0,229,255,0.18), inset 0 0 30px rgba(0,229,255,0.15);
+    animation: spin 18s linear infinite;
+  }
+  .arc-mid {
+    width: 130px; height: 130px; border-radius: 50%;
+    border: 3px solid rgba(0,229,255,0.7); border-top-color: transparent; border-bottom-color: transparent;
+    display: flex; align-items: center; justify-content: center;
+    animation: spinReverse 8s linear infinite;
+  }
+  .arc-inner {
+    width: 72px; height: 72px; border-radius: 50%;
+    background: radial-gradient(circle, #b3f7ff 0%, #00e5ff 45%, #005b7a 100%);
+    box-shadow: 0 0 28px #00e5ff, 0 0 55px rgba(0,229,255,0.55);
+    animation: pulse 2.4s ease-in-out infinite;
+  }
+  @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  @keyframes spinReverse { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+  @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.07); } }
+  .core-label-l, .core-label-r {
+    position: absolute; font-size: 8px; color: #5cc4dc; letter-spacing: 0.8px; line-height: 1.4;
+  }
+  .core-label-l { left: 14px; bottom: 16px; }
+  .core-label-r { right: 14px; top: 14px; text-align: right; }
+
+  .chat-card {
+    flex: 1; margin: 0 12px; padding: 10px 12px;
+    background: rgba(6, 26, 44, 0.72); border: 1px solid rgba(0,229,255,0.3);
+    border-radius: 14px; display: flex; flex-direction: column; overflow: hidden;
+  }
+  .chat-header {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 9px; color: #67d5ea; letter-spacing: 1px; margin-bottom: 8px;
+    padding-bottom: 5px; border-bottom: 1px solid rgba(0,229,255,0.15);
+  }
+  .chat-log { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
+  .msg {
+    font-size: 13px; line-height: 1.45; padding: 8px 10px; border-radius: 10px; max-width: 92%;
+  }
+  .msg.ai { background: rgba(0,229,255,0.08); border-left: 2px solid #00e5ff; align-self: flex-start; }
+  .msg.user { background: rgba(0,184,212,0.22); border-right: 2px solid #00e5ff; align-self: flex-end; }
+  .msg .sender { font-size: 9px; color: #00e5ff; font-weight: 700; margin-bottom: 2px; display: block; }
+
+  .pills-row {
+    display: flex; gap: 6px; padding: 8px 12px; overflow-x: auto; scrollbar-width: none;
+  }
+  .pills-row::-webkit-scrollbar { display: none; }
+  .toggle-pill {
+    flex: 0 0 auto; font-size: 10px; color: #c7f3ff; padding: 6px 10px;
+    border-radius: 16px; border: 1px solid rgba(0,229,255,0.35);
+    background: rgba(4, 24, 42, 0.9);
+  }
+  .toggle-pill.active {
+    background: rgba(0,229,255,0.22); border-color: #00e5ff; color: #fff;
+    box-shadow: 0 0 10px rgba(0,229,255,0.35);
+  }
+
+  .input-row {
+    display: flex; gap: 8px; padding: 0 12px 8px;
+  }
+  .input-row input {
+    flex: 1; background: rgba(5, 22, 38, 0.9); border: 1px solid rgba(0,229,255,0.35);
+    border-radius: 10px; padding: 10px 12px; color: #fff; font-size: 13px; outline: none;
+  }
+  .send-btn {
+    width: 44px; border-radius: 10px; border: 1px solid #00e5ff;
+    background: rgba(0,229,255,0.2); color: #00e5ff; font-size: 17px;
+  }
+
+  .mic-area {
+    display: flex; flex-direction: column; align-items: center; padding: 4px 12px 10px;
+  }
+  .mic-btn {
+    width: 58px; height: 58px; border-radius: 50%;
+    border: 2px solid #00e5ff; background: radial-gradient(circle, rgba(0,229,255,0.28), rgba(0,20,38,0.9));
+    color: #fff; font-size: 24px; box-shadow: 0 0 22px rgba(0,229,255,0.5);
+  }
+  .mic-btn.listening {
+    background: radial-gradient(circle, #00e5ff, #006680);
+    animation: pulse 0.9s infinite;
+  }
+  .mic-status { margin-top: 6px; font-size: 11px; color: #d6f8ff; letter-spacing: 0.4px; }
+  .footer-note { font-size: 8px; color: #4fa8be; letter-spacing: 1px; margin-top: 2px; }
+</style>
+</head>
+<body>
+  <div class="top-bar">
+    <div class="brand">
+      <div class="bolt">⚡</div>
+      <div>
+        <div class="title">J.A.R.V.I.S.</div>
+        <div class="subtitle">STARK NEURAL INTERFACE // BUILD 4.0</div>
+      </div>
+    </div>
+    <button class="gear-btn" onclick="openSettings()">⚙</button>
+  </div>
+
+  <div class="status-strip">
+    <span class="pill-badge">🔒 ENCRYPTED</span>
+    <span class="pill-badge" id="modeBadge">MODE: TELUGU / FUN</span>
+  </div>
+
+  <div class="core-section">
+    <div class="core-label-r">ARC CORE // 100% STABLE<br>POWER CORE: ACTIVE</div>
+    <div class="arc-outer"><div class="arc-mid"><div class="arc-inner"></div></div></div>
+    <div class="core-label-l">MK-XLII<br>ONLINE</div>
+  </div>
+
+  <div class="chat-card">
+    <div class="chat-header">
+      <span>COMMUNICATIONS // ENCRYPTED CHANNEL</span>
+      <span id="statusDot">● READY</span>
+    </div>
+    <div class="chat-log" id="chatLog">
+      <div class="msg ai">
+        <span class="sender">JARVIS • AI</span>
+        Hello Boss! All systems online in Telugu &amp; English.<br>చెప్పండి బాస్, ఏంచేయమంటారు?
+      </div>
+    </div>
+  </div>
+
+  <div class="pills-row">
+    <button class="toggle-pill" onclick="openSettings()">Settings ⚙</button>
+    <button class="toggle-pill active" id="funBtn" onclick="toggleMode('fun')">Fun Mode 🎭</button>
+    <button class="toggle-pill active" id="wakeBtn" onclick="toggleMode('wake')">Wake Word On 🎙</button>
+    <button class="toggle-pill active" id="teBtn" onclick="toggleMode('te')">Telugu Mode 🗣</button>
+    <button class="toggle-pill" id="lockBtn" onclick="toggleMode('lock')">Lockscreen Run 🔒</button>
+  </div>
+
+  <div class="input-row">
+    <input type="text" id="cmdInput" placeholder="Type or say a command..." onkeydown="if(event.key==='Enter')sendCmd()" />
+    <button class="send-btn" onclick="sendCmd()">➤</button>
+  </div>
+
+  <div class="mic-area">
+    <button class="mic-btn" id="micBtn" onclick="toggleMic()">🎤</button>
+    <div class="mic-status" id="micStatus">Tap mic or say 'Hey Jarvis'...</div>
+    <div class="footer-note">STARK INDUSTRIES • PERSONAL AI SYSTEM</div>
+  </div>
+
+  <script>
+    const state = { fun: true, wake: true, te: true, lock: false };
+    function addMsg(text, who) {
+      const log = document.getElementById('chatLog');
+      const div = document.createElement('div');
+      div.className = 'msg ' + who;
+      div.innerHTML = `<span class="sender">${who === 'ai' ? 'JARVIS • AI' : 'YOU • BOSS'}</span>${text}`;
+      log.appendChild(div);
+      log.scrollTop = log.scrollHeight;
+    }
+    function toggleMode(key) {
+      state[key] = !state[key];
+      document.getElementById(key + 'Btn').classList.toggle('active', state[key]);
+      document.getElementById('modeBadge').innerText = `MODE: ${state.te ? 'TELUGU' : 'ENGLISH'} / ${state.fun ? 'FUN' : 'PRO'}`;
+      if (window.JarvisNative && window.JarvisNative.onToggle) {
+        window.JarvisNative.onToggle(key, state[key]);
+      }
+    }
+    function openSettings() {
+      addMsg(state.te ? 'సెట్టింగ్స్: తెలుగు మోడ్, ఫన్ మోడ్, వేక్ వర్డ్ ఆన్/ఆఫ్ పైన బటన్లతో మార్చుకోవచ్చు బాస్!' : 'Use the toggle pills above to switch Telugu, Fun, Wake Word, and Lockscreen modes.', 'ai');
+    }
+    function sendCmd() {
+      const inp = document.getElementById('cmdInput');
+      const text = inp.value.trim();
+      if (!text) return;
+      inp.value = '';
+      addMsg(text, 'user');
+      if (window.JarvisNative && window.JarvisNative.processCommand) {
+        window.JarvisNative.processCommand(text, state.te, state.fun);
+      } else {
+        addMsg(state.te ? `అర్థమైంది బాస్! "${text}" పై పని చేస్తున్నాను.` : `On it, Boss! Processing "${text}".`, 'ai');
+      }
+    }
+    function toggleMic() {
+      const btn = document.getElementById('micBtn');
+      const active = btn.classList.toggle('listening');
+      document.getElementById('micStatus').innerText = active ? 'Listening...' : "Tap mic or say 'Hey Jarvis'...";
+      if (window.JarvisNative && window.JarvisNative.startVoice) {
+        window.JarvisNative.startVoice(state.te);
+      }
+    }
+    window.onJarvisReply = function(reply) {
+      addMsg(reply, 'ai');
+      document.getElementById('micBtn').classList.remove('listening');
+      document.getElementById('micStatus').innerText = "Tap mic or say 'Hey Jarvis'...";
+    };
+  </script>
+</body>
+</html>
