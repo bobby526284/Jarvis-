@@ -53,12 +53,26 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
 
     override fun onInit(status: Int) {
         if (status == TextToSpeech.SUCCESS) {
-            tts?.language = Locale("en", "IN")
+            selectMaleVoice()
         }
     }
 
-    private fun speak(text: String) {
+    private fun selectMaleVoice() {
         tts?.language = Locale("en", "IN")
+        val voices = tts?.voices ?: return
+        val maleVoice = voices.firstOrNull {
+            it.locale.language == "en" &&
+            (it.name.contains("male", true) || it.name.contains("-end-", true) || it.name.contains("-enc-", true) || it.name.contains("-tpf-", true))
+        }
+        if (maleVoice != null) {
+            tts?.voice = maleVoice
+        }
+        tts?.setPitch(0.82f) // Deep JARVIS male tone
+        tts?.setSpeechRate(0.95f)
+    }
+
+    private fun speak(text: String) {
+        selectMaleVoice()
         tts?.speak(text, TextToSpeech.QUEUE_FLUSH, null, null)
     }
 
